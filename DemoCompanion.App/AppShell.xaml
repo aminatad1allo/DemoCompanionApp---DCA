@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="DemoCompanionApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:DemoCompanionApp"
+    xmlns:page="clr-namespace:DemoCompanion.App.Pages"
+    xmlns:pages="clr-namespace:DemoCompanion.App.Pages.Splashscreens"
+    Title="DemoCompanionApp"
+    BackgroundColor="#0D1F26"
+    Shell.FlyoutBackgroundColor="#0D1F26"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White">
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid
+                Padding="10"
+                ColumnDefinitions="30, *"
+                HeightRequest="40">
+                <Image
+                    HeightRequest="24"
+                    HorizontalOptions="Start"
+                    Source="{Binding Icon}"
+                    VerticalOptions="Center"
+                    WidthRequest="24" />
+
+                <Label
+                    Grid.Column="1"
+                    Margin="10,0,0,0"
+                    FontSize="16"
+                    Text="{Binding Title}"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout
+            Padding="20"
+            BackgroundColor="#0D1F26"
+            Spacing="10">
+
+            <!--<Grid Padding="20" BackgroundColor="#0D1F26">-->
+            <Image
+                HeightRequest="100"
+                HorizontalOptions="Center"
+                Source="logo_no_text.png"
+                VerticalOptions="Center" />
+            <BoxView
+                HeightRequest="1"
+                HorizontalOptions="Fill"
+                Color="#C4EC2D" />
+
+            <!--</Grid>-->
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+    <FlyoutItem Title="Rittenoverzicht" Icon="trip_white.png">
+        <ShellContent
+            Title="Rittenoverzicht"
+            ContentTemplate="{DataTemplate local:TripOverviewPage}"
+            Route="TripOverviewPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Wagenparkbeheer" Icon="car_white.png">
+        <ShellContent
+            Title="Wagenparkbeheer"
+            ContentTemplate="{DataTemplate local:VehiclePage}"
+            Route="VehicleOverviewPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Account" Icon="person_icon_white.png">
+        <ShellContent
+            Title="Account"
+            ContentTemplate="{DataTemplate page:UserPage}"
+            Route="UserPage" />
+    </FlyoutItem>
+
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout
+            Padding="10"
+            BackgroundColor="#0D1F26"
+            Spacing="6"
+            VerticalOptions="End">
+            <Grid Padding="10" BackgroundColor="#0D1F26">
+                <Grid
+                    Padding="5,10"
+                    ColumnDefinitions="Auto,*"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center">
+                    <Image
+                        HeightRequest="80"
+                        Source="logout.png"
+                        VerticalOptions="Center"
+                        WidthRequest="80" />
+
+                    <Label
+                        Grid.Column="1"
+                        Margin="10,0,0,0"
+                        FontSize="16"
+                        TextColor="White"
+                        VerticalOptions="Center" />
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLogoutClicked" />
+                    </Grid.GestureRecognizers>
+                </Grid>
+            </Grid>
+
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+
+
+</Shell>

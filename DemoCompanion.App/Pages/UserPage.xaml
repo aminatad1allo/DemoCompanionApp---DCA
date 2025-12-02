@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DemoCompanion.App.Pages.UserPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:DemoCompanion.App.ViewModel.User;assembly=DemoCompanion.Core"
+    Title="Wachtwoord wijzigen"
+    x:DataType="viewmodels:UserViewModel"
+    BackgroundColor="#0D1F26">
+
+    <VerticalStackLayout Padding="30,60,30,0" Spacing="15">
+        <ActivityIndicator
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}"
+            Color="#C4EC2D" />
+        <Grid HorizontalOptions="Center" VerticalOptions="Center">
+            <Image HeightRequest="200" Source="logo.png" />
+
+        </Grid>
+        <Grid Grid.Column="0">
+            <Border
+                Padding="5"
+                Stroke="White"
+                StrokeShape="RoundRectangle 5"
+                StrokeThickness="1">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Entry
+                        Grid.Column="0"
+                        BackgroundColor="Transparent"
+                        HeightRequest="36"
+                        IsPassword="{Binding IsCurrentPassword}"
+                        Placeholder="Huidige wachtwoord"
+                        PlaceholderColor="Gray"
+                        Text="{Binding CurrentPassword}"
+                        TextColor="White"
+                        Visual="Default" />
+
+                    <ImageButton
+                        Grid.Column="1"
+                        Padding="10"
+                        BackgroundColor="Transparent"
+                        Command="{Binding ToggleCurrentPasswordVisibilityCommand}"
+                        HeightRequest="10"
+                        HorizontalOptions="End"
+                        Source="{Binding CurrentPasswordToggleIcon}"
+                        VerticalOptions="Center"
+                        WidthRequest="10" />
+                </Grid>
+            </Border>
+
+            <Label
+                Margin="15,0,0,0"
+                Padding="5,0"
+                BackgroundColor="#0D1F25"
+                FontSize="13"
+                HorizontalOptions="Start"
+                Text="Huidige wachtwoord"
+                TextColor="White"
+                TranslationY="-8"
+                VerticalOptions="Start"
+                ZIndex="1" />
+        </Grid>
+
+        <Grid Grid.Column="0">
+            <Border
+                Padding="5"
+                Stroke="White"
+                StrokeShape="RoundRectangle 5"
+                StrokeThickness="1">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Entry
+                        Grid.Column="0"
+                        BackgroundColor="Transparent"
+                        HeightRequest="36"
+                        IsPassword="{Binding IsNewPassword}"
+                        Placeholder="Nieuw wachtwoord"
+                        PlaceholderColor="Gray"
+                        Text="{Binding NewPassword}"
+                        TextColor="White"
+                        Visual="Default" />
+
+                    <ImageButton
+                        Grid.Column="1"
+                        Padding="10"
+                        BackgroundColor="Transparent"
+                        Command="{Binding ToggleNewPasswordVisibilityCommand}"
+                        HeightRequest="10"
+                        HorizontalOptions="End"
+                        Source="{Binding NewPasswordToggleIcon}"
+                        VerticalOptions="Center"
+                        WidthRequest="10" />
+                </Grid>
+            </Border>
+
+            <Label
+                Margin="15,0,0,0"
+                Padding="5,0"
+                BackgroundColor="#0D1F25"
+                FontSize="13"
+                HorizontalOptions="Start"
+                Text="Nieuw wachtwoord"
+                TextColor="White"
+                TranslationY="-8"
+                VerticalOptions="Start"
+                ZIndex="1" />
+        </Grid>
+        <Button
+            BackgroundColor="#C4EC2D"
+            Command="{Binding ChangePasswordCommand}"
+            Text="Wijzigen"
+            TextColor="#0D1F26" />
+
+    </VerticalStackLayout>
+</ContentPage>

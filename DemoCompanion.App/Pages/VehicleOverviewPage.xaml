@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DemoCompanionApp.VehiclePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:DemoCompanion.Models.Models;assembly=DemoCompanion.Models"
+    xmlns:viewmodels="clr-namespace:DemoCompanion.App.ViewModel.Vehicle;assembly=DemoCompanion.Core"
+    Title="Wagenparkbeheer"
+    x:DataType="viewmodels:VehicleViewModel"
+    BackgroundColor="#0D1F25">
+
+    <Grid Background="#0D1F25">
+        <ActivityIndicator
+            HeightRequest="60"
+            HorizontalOptions="Center"
+            IsRunning="{Binding IsLoading}"
+            IsVisible="{Binding IsLoading}"
+            VerticalOptions="Center"
+            WidthRequest="60"
+            ZIndex="999"
+            Color="#C4EC2D" />
+        <VerticalStackLayout Padding="30" Spacing="10">
+            <ScrollView HeightRequest="700">
+                <CollectionView
+                    ItemsSource="{Binding Vehicle}"
+                    SelectionChanged="OnVehicleSelected"
+                    SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:VehicleSection">
+                            <VerticalStackLayout
+                                Margin="0,5"
+                                Padding="5"
+                                Background="#09323E">
+
+                                <Border
+                                    Margin="0,5"
+                                    Padding="10"
+                                    BackgroundColor="#09323E"
+                                    StrokeShape="RoundRectangle 10"
+                                    StrokeThickness="0">
+                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                        <!--  Rij 0: bovenste rij met kenteken en device name  -->
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="0"
+                                            FontAttributes="Bold"
+                                            FontSize="18"
+                                            HorizontalOptions="Start"
+                                            Text="{Binding LicensePlate}"
+                                            TextColor="White" />
+
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontSize="18"
+                                            HorizontalOptions="End"
+                                            Text="{Binding DeviceName}"
+                                            TextColor="White" />
+
+                                        <!--  Rij 1: Description onderaan, uitgelijnd onder het kenteken  -->
+                                        <Label
+                                            Grid.Row="1"
+                                            Grid.Column="0"
+                                            Grid.ColumnSpan="2"
+                                            Margin="0,5,0,0"
+                                            FontSize="16"
+                                            HorizontalOptions="Start"
+                                            Text="{Binding Description}"
+                                            TextColor="White" />
+                                    </Grid>
+                                </Border>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </ScrollView>
+        </VerticalStackLayout>
+
+
+        <Button
+            Margin="20"
+            BackgroundColor="#BFC4EC2D"
+            Clicked="OnAddVehicleClicked"
+            CornerRadius="30"
+            FontSize="25"
+            HeightRequest="55"
+            HorizontalOptions="End"
+            Text="+"
+            TextColor="#0D1F25"
+            VerticalOptions="End"
+            WidthRequest="55"
+            ZIndex="10" />
+
+        <ContentView
+            x:Name="ModalOverlay"
+            AbsoluteLayout.LayoutBounds="0,0,1,1"
+            AbsoluteLayout.LayoutFlags="All"
+            BackgroundColor="#B31B2F2D"
+            IsVisible="{Binding IsModalVisible}"
+            ZIndex="2">
+
+            <Grid
+                Padding="20"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+
+                <ScrollView>
+
+                    <Border
+                        Padding="20"
+                        BackgroundColor="#0D1F25"
+                        HorizontalOptions="Center"
+                        StrokeShape="RoundRectangle 20"
+                        StrokeThickness="0"
+                        VerticalOptions="Center"
+                        WidthRequest="360">
+
+                        <VerticalStackLayout Spacing="20">
+                            <Grid
+                                Margin="0,0,0,10"
+                                ColumnDefinitions="Auto,*,Auto"
+                                VerticalOptions="Center">
+
+                                <Button
+                                    Grid.Column="0"
+                                    Padding="0"
+                                    BackgroundColor="#0D1F25"
+                                    Clicked="OnCancelClicked"
+                                    FontAttributes="Bold"
+                                    FontSize="22"
+                                    HeightRequest="36"
+                                    HorizontalOptions="Start"
+                                    Text="✕"
+                                    TextColor="#C4EC2D"
+                                    VerticalOptions="Center"
+                                    WidthRequest="36" />
+
+                                <Label
+                                    Grid.Column="1"
+                                    FontAttributes="Bold"
+                                    FontSize="20"
+                                    HorizontalOptions="Center"
+                                    Text="{Binding VehicleFormTitle}"
+                                    TextColor="White"
+                                    VerticalOptions="Center" />
+
+                                <BoxView
+                                    Grid.Column="2"
+                                    Opacity="0"
+                                    WidthRequest="36" />
+                            </Grid>
+
+                            <Grid Grid.Column="0">
+                                <Border
+                                    Padding="5"
+                                    Stroke="White"
+                                    StrokeShape="RoundRectangle 5"
+                                    StrokeThickness="1">
+                                    <Entry
+                                        BackgroundColor="Transparent"
+                                        HeightRequest="36"
+                                        Placeholder="Kenteken"
+                                        PlaceholderColor="Gray"
+                                        Text="{Binding LicensePlate}"
+                                        TextColor="White"
+                                        Visual="Default" />
+                                </Border>
+                                <Label
+                                    Margin="15,0,0,0"
+                                    Padding="5,0"
+                                    BackgroundColor="#0D1F25"
+                                    FontSize="13"
+                                    HorizontalOptions="Start"
+                                    Text="Kenteken"
+                                    TextColor="White"
+                                    TranslationY="-8"
+                                    VerticalOptions="Start"
+                                    ZIndex="1" />
+                            </Grid>
+                            <Grid Grid.Column="0">
+                                <Border
+                                    Padding="5"
+                                    Stroke="White"
+                                    StrokeShape="RoundRectangle 5"
+                                    StrokeThickness="1">
+                                    <Entry
+                                        BackgroundColor="Transparent"
+                                        HeightRequest="36"
+                                        Placeholder="Unitnaam"
+                                        PlaceholderColor="Gray"
+                                        Text="{Binding DeviceName}"
+                                        TextColor="White"
+                                        Visual="Default" />
+                                </Border>
+                                <Label
+                                    Margin="15,0,0,0"
+                                    Padding="5,0"
+                                    BackgroundColor="#0D1F25"
+                                    FontSize="13"
+                                    HorizontalOptions="Start"
+                                    Text="Unitnaam"
+                                    TextColor="White"
+                                    TranslationY="-8"
+                                    VerticalOptions="Start"
+                                    ZIndex="1" />
+                            </Grid>
+                            <Grid Grid.Column="0">
+                                <Border
+                                    Padding="5"
+                                    Stroke="White"
+                                    StrokeShape="RoundRectangle 5"
+                                    StrokeThickness="1">
+                                    <Entry
+                                        BackgroundColor="Transparent"
+                                        HeightRequest="36"
+                                        Placeholder="Opmerking"
+                                        PlaceholderColor="Gray"
+                                        Text="{Binding Description}"
+                                        TextColor="White"
+                                        Visual="Default" />
+                                </Border>
+                                <Label
+                                    Margin="15,0,0,0"
+                                    Padding="5,0"
+                                    BackgroundColor="#0D1F25"
+                                    FontSize="13"
+                                    HorizontalOptions="Start"
+                                    Text="Opmerking"
+                                    TextColor="White"
+                                    TranslationY="-8"
+                                    VerticalOptions="Start"
+                                    ZIndex="1" />
+                            </Grid>
+
+                            <Button
+                                BackgroundColor="#C4EC2D"
+                                Command="{Binding SaveVehicleCommand}"
+                                CornerRadius="10"
+                                FontAttributes="Bold"
+                                HeightRequest="48"
+                                IsVisible="{Binding IsSaveVisible}"
+                                Text="Opslaan"
+                                TextColor="#0D1F25" />
+
+
+
+                            <Button
+                                BackgroundColor="#C4EC2D"
+                                Command="{Binding UpdateVehicleCommand}"
+                                CornerRadius="10"
+                                FontAttributes="Bold"
+                                HeightRequest="48"
+                                IsVisible="{Binding IsUpdateVisible}"
+                                Text="Bijwerken"
+                                TextColor="#0D1F25" />
+
+                        </VerticalStackLayout>
+                    </Border>
+                </ScrollView>
+            </Grid>
+        </ContentView>
+    </Grid>
+</ContentPage>

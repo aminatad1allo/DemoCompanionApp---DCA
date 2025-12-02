@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DemoCompanion.App.Pages.Splashscreens.SplashScreenPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#0D1F26">
+    <Grid HorizontalOptions="Center" VerticalOptions="Center">
+        <Image HeightRequest="250" Source="logo.png" />
+        <!--<ActivityIndicator IsRunning="True" Color="#C4EC2D" />-->
+    </Grid>
+</ContentPage>

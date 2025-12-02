@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="DemoCompanion.App.Pages.TripCard"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:DemoCompanion.Models.Models;assembly=DemoCompanion.Models"
+    x:DataType="models:TripSection">
+    <VerticalStackLayout Spacing="3">
+
+        <Grid
+            Padding="5,0"
+            ColumnDefinitions="Auto,*,Auto"
+            RowDefinitions="Auto,Auto">
+            <StackLayout
+                Grid.Row="0"
+                Grid.Column="0"
+                Orientation="Horizontal"
+                Spacing="5"
+                VerticalOptions="Center">
+                <Label
+                    FontSize="16"
+                    Text="{Binding PickupTime}"
+                    TextColor="#5CDBC4" />
+                <Label
+                    FontSize="16"
+                    Text=" – "
+                    TextColor="#5CDBC4" />
+                <Label
+                    FontSize="16"
+                    Text="{Binding DropoffTime}"
+                    TextColor="#5CDBC4" />
+            </StackLayout>
+
+            <Label
+                Grid.Row="0"
+                Grid.Column="2"
+                Margin="0,0,5,0"
+                FontSize="16"
+                HorizontalOptions="End"
+                Text="{Binding StatusText}"
+                TextColor="#5CDBC4"
+                VerticalOptions="Start" />
+
+            <Label
+                Grid.Row="1"
+                Grid.Column="2"
+                Margin="0,0,5,0"
+                FontSize="14"
+                HorizontalOptions="End"
+                Text="{Binding LicensePlate}"
+                TextColor="LightGray"
+                VerticalOptions="Start" />
+        </Grid>
+
+        <Label
+            Padding="5,0"
+            FontSize="15"
+            Text="{Binding PickupAddress}"
+            TextColor="White" />
+        <Label
+            Padding="5,0,5,5"
+            FontSize="15"
+            Text="{Binding DropOffAddress}"
+            TextColor="White" />
+    </VerticalStackLayout>
+</ContentView>

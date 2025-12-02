@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DemoCompanion.App.Pages.RegistrationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:DemoCompanion.App.ViewModel.Auth;assembly=DemoCompanion.Core"
+    Title="Gebruiker registreren"
+    x:DataType="viewmodels:AuthViewModel"
+    BackgroundColor="#0D1F26">
+
+    <VerticalStackLayout Padding="30,60,30,0" Spacing="15">
+
+        <Grid HorizontalOptions="Center" VerticalOptions="Center">
+            <Image HeightRequest="200" Source="logo.png" />
+
+        </Grid>
+        <Grid Grid.Column="0">
+            <Border
+                Padding="5"
+                Stroke="White"
+                StrokeShape="RoundRectangle 5"
+                StrokeThickness="1">
+                <Entry
+                    BackgroundColor="Transparent"
+                    HeightRequest="36"
+                    Placeholder="E-mail"
+                    Text="{Binding Email}"
+                    TextColor="White"
+                    Visual="Default" />
+            </Border>
+            <Label
+                Margin="15,0,0,0"
+                Padding="5,0"
+                BackgroundColor="#0D1F25"
+                FontSize="13"
+                HorizontalOptions="Start"
+                Text="Email"
+                TextColor="White"
+                TranslationY="-8"
+                VerticalOptions="Start"
+                ZIndex="1" />
+        </Grid>
+
+
+        <Grid Grid.Column="0">
+            <Border
+                Padding="5"
+                Stroke="White"
+                StrokeShape="RoundRectangle 5"
+                StrokeThickness="1">
+                <Entry
+                    BackgroundColor="Transparent"
+                    HeightRequest="36"
+                    Placeholder="naam"
+                    PlaceholderColor="Gray"
+                    Text="{Binding Name}"
+                    TextColor="White"
+                    Visual="Default" />
+            </Border>
+            <Label
+                Margin="15,0,0,0"
+                Padding="5,0"
+                BackgroundColor="#0D1F25"
+                FontSize="13"
+                HorizontalOptions="Start"
+                Text="naam"
+                TextColor="White"
+                TranslationY="-8"
+                VerticalOptions="Start"
+                ZIndex="1" />
+        </Grid>
+        <Grid>
+            <Border
+                Padding="5"
+                Stroke="White"
+                StrokeShape="RoundRectangle 5"
+                StrokeThickness="1">
+                <Picker
+                    Title="Selecteer rol"
+                    BackgroundColor="Transparent"
+                    ItemsSource="{Binding AvailableRoles}"
+                    SelectedItem="{Binding UserRole}"
+                    TextColor="White" />
+            </Border>
+            <Label
+                Margin="15,0,0,0"
+                Padding="5,0"
+                BackgroundColor="#0D1F25"
+                FontSize="13"
+                HorizontalOptions="Start"
+                Text="Rol"
+                TextColor="White"
+                TranslationY="-8"
+                VerticalOptions="Start"
+                ZIndex="1" />
+        </Grid>
+
+        <Button
+            BackgroundColor="#C4EC2D"
+            Command="{Binding RegistrationCommand}"
+            Text="Opslaan"
+            TextColor="#0D1F26" />
+
+    </VerticalStackLayout>
+</ContentPage>

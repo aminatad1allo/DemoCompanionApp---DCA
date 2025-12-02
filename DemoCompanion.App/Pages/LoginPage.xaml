@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DemoCompanion.App.Pages.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:DemoCompanion.App.ViewModel.Auth;assembly=DemoCompanion.Core"
+    x:DataType="viewmodels:AuthViewModel"
+    BackgroundColor="#0D1F26">
+
+    <VerticalStackLayout Padding="30,60,30,0" Spacing="15">
+        <ActivityIndicator
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}"
+            Color="#C4EC2D" />
+        <Grid HorizontalOptions="Center" VerticalOptions="Center">
+            <Image HeightRequest="200" Source="logo.png" />
+
+        </Grid>
+        <Grid Grid.Column="0">
+            <Border
+                Padding="5"
+                Stroke="White"
+                StrokeShape="RoundRectangle 5"
+                StrokeThickness="1">
+                <Entry
+                    AutomationId="EmailEntry"
+                    BackgroundColor="Transparent"
+                    HeightRequest="36"
+                    Placeholder="E-mail"
+                    PlaceholderColor="Gray"
+                    Text="{Binding Email}"
+                    TextColor="White"
+                    Visual="Default" />
+            </Border>
+            <Label
+                Margin="15,0,0,0"
+                Padding="5,0"
+                BackgroundColor="#0D1F25"
+                FontSize="13"
+                HorizontalOptions="Start"
+                Text="Email"
+                TextColor="White"
+                TranslationY="-8"
+                VerticalOptions="Start"
+                ZIndex="1" />
+        </Grid>
+        <Grid Grid.Column="0">
+            <Border
+                Padding="5"
+                Stroke="White"
+                StrokeShape="RoundRectangle 5"
+                StrokeThickness="1">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Entry
+                        Grid.Column="0"
+                        AutomationId="PasswordEntry"
+                        BackgroundColor="Transparent"
+                        HeightRequest="36"
+                        IsPassword="{Binding IsPassword}"
+                        Placeholder="Wachtwoord"
+                        PlaceholderColor="Gray"
+                        Text="{Binding Password}"
+                        TextColor="White"
+                        Visual="Default" />
+
+                    <ImageButton
+                        Grid.Column="1"
+                        Padding="10"
+                        BackgroundColor="Transparent"
+                        Command="{Binding TogglePasswordVisibilityCommand}"
+                        HeightRequest="10"
+                        HorizontalOptions="End"
+                        Source="{Binding PasswordToggleIcon}"
+                        VerticalOptions="Center"
+                        WidthRequest="10" />
+
+
+
+                </Grid>
+            </Border>
+
+            <Label
+                Margin="15,0,0,0"
+                Padding="5,0"
+                BackgroundColor="#0D1F25"
+                FontSize="13"
+                HorizontalOptions="Start"
+                Text="Wachtwoord"
+                TextColor="White"
+                TranslationY="-8"
+                VerticalOptions="Start"
+                ZIndex="1" />
+        </Grid>
+
+
+
+        <Button
+            AutomationId="LoginButton"
+            BackgroundColor="#C4EC2D"
+            Command="{Binding LoginCommand}"
+            Text="Inloggen"
+            TextColor="#0D1F26" />
+
+    </VerticalStackLayout>
+</ContentPage>
